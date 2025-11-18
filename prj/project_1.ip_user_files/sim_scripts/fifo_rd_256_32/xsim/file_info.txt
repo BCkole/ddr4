@@ -1,0 +1,2 @@
+fifo_rd_256_32.v,verilog,xil_defaultlib,../../../../../IP/fifo_rd_256_32/sim/fifo_rd_256_32.v,
+glbl.v,Verilog,xil_defaultlib,glbl.v

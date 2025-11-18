@@ -1,0 +1,836 @@
+11:41:30 INFO  : Registering command handlers for Vitis TCF services
+11:41:30 INFO  : Launching XSCT server: xsct.bat -n  -interactive D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\temp_xsdb_launch_script.tcl
+11:41:31 INFO  : Platform repository initialization has completed.
+11:41:32 INFO  : XSCT server has started successfully.
+11:41:32 INFO  : Successfully done setting XSCT server connection channel  
+11:41:32 INFO  : plnx-install-location is set to ''
+11:41:32 INFO  : Successfully done query RDI_DATADIR 
+11:41:32 INFO  : Successfully done setting workspace for the tool. 
+11:42:13 INFO  : Result from executing command 'getProjects': top
+11:42:13 INFO  : Result from executing command 'getPlatforms': 
+11:42:13 WARN  : An unexpected exception occurred in the module 'platform project logging'
+11:42:14 INFO  : Platform 'top' is added to custom repositories.
+11:42:21 INFO  : Platform 'top' is added to custom repositories.
+11:43:57 INFO  : Result from executing command 'getProjects': top
+11:43:57 INFO  : Result from executing command 'getPlatforms': top|D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/top.xpfm
+11:43:57 INFO  : Checking for BSP changes to sync application flags for project 'cpu'...
+11:44:37 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+11:44:37 INFO  : Jtag cable 'Digilent JTAG-HS3 210299947713' is selected.
+11:44:37 INFO  : 'jtag frequency' command is executed.
+11:44:37 INFO  : Sourcing of 'F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl' is done.
+11:44:37 INFO  : Context for 'APU' is selected.
+11:44:38 INFO  : System reset is completed.
+11:44:41 INFO  : 'after 3000' command is executed.
+11:44:41 INFO  : Context for 'APU' is selected.
+11:44:41 INFO  : Cleared APU and A53 resets
+11:44:41 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}' command is executed.
+11:44:47 INFO  : Device configured successfully with "D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit"
+11:44:47 INFO  : Context for 'APU' is selected.
+11:44:48 INFO  : Hardware design and registers information is loaded from 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa'.
+11:44:48 INFO  : 'configparams force-mem-access 1' command is executed.
+11:44:48 INFO  : Context for 'APU' is selected.
+11:44:48 INFO  : Boot mode is read from the target.
+11:44:48 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+11:44:48 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+11:44:48 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf' is downloaded to processor 'psu_cortexa53_0'.
+11:44:49 INFO  : 'set bp_44_48_fsbl_bp [bpadd -addr &XFsbl_Exit]' command is executed.
+11:44:50 INFO  : 'con -block -timeout 60' command is executed.
+11:44:50 INFO  : 'bpremove $bp_44_48_fsbl_bp' command is executed.
+11:44:50 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+11:44:50 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+11:44:50 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf' is downloaded to processor 'psu_cortexa53_0'.
+11:44:50 INFO  : 'configparams force-mem-access 0' command is executed.
+11:44:50 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+source F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -nocase -filter {name =~"APU*"}
+reset_apu
+targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}
+fpga -file D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+set mode [expr [mrd -value 0xFF5E0200] & 0xf]
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf
+set bp_44_48_fsbl_bp [bpadd -addr &XFsbl_Exit]
+con -block -timeout 60
+bpremove $bp_44_48_fsbl_bp
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+11:44:50 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+11:44:50 INFO  : 'con' command is executed.
+11:44:50 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A53*#0"}
+con
+----------------End of Script----------------
+
+11:44:50 INFO  : Launch script is exported to file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_system\_ide\scripts\debugger_cpu-default.tcl'
+11:44:52 INFO  : Performance data for 'PS' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_11-44\PS_Trace_9月-23_11-44\trace'
+11:44:52 INFO  : Performance data for 'APM' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_11-44\APM_Trace_9月-23_11-44\trace'
+11:44:52 INFO  : Created tracing project 'cpu_Traces'
+11:44:52 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_11-44\PS_Trace_9月-23_11-44' into  'cpu_Traces'
+11:44:52 INFO  : Attempting to open tracing file 'PS_Trace_9月-23_11-44'
+11:44:52 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_11-44\APM_Trace_9月-23_11-44' into  'cpu_Traces'
+11:44:52 INFO  : Attempting to open tracing file 'APM_Trace_9月-23_11-44'
+11:54:52 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_11-44\PS_Trace_9月-23_11-44\trace'
+11:54:52 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_11-44\APM_Trace_9月-23_11-44\trace'
+13:07:42 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_11-44\PS_Trace_9月-23_11-44\trace'
+13:07:42 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_11-44\APM_Trace_9月-23_11-44\trace'
+13:07:42 INFO  : Disconnected from the channel tcfchan#3.
+13:10:03 INFO  : Launching XSCT server: xsct.bat -n  -interactive D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\temp_xsdb_launch_script.tcl
+13:10:05 INFO  : XSCT server has started successfully.
+13:10:05 INFO  : plnx-install-location is set to ''
+13:10:05 INFO  : Successfully done setting XSCT server connection channel  
+13:10:05 INFO  : Successfully done setting workspace for the tool. 
+13:10:08 INFO  : Platform repository initialization has completed.
+13:10:08 INFO  : Successfully done query RDI_DATADIR 
+13:10:09 INFO  : Registering command handlers for Vitis TCF services
+13:11:13 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+13:11:13 INFO  : Jtag cable 'Digilent JTAG-HS3 210299947713' is selected.
+13:11:13 INFO  : 'jtag frequency' command is executed.
+13:11:13 INFO  : Sourcing of 'F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl' is done.
+13:11:13 INFO  : Context for 'APU' is selected.
+13:11:14 INFO  : System reset is completed.
+13:11:17 INFO  : 'after 3000' command is executed.
+13:11:17 INFO  : Context for 'APU' is selected.
+13:11:17 INFO  : Cleared APU and A53 resets
+13:11:17 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}' command is executed.
+13:11:23 INFO  : Device configured successfully with "D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit"
+13:11:23 INFO  : Context for 'APU' is selected.
+13:11:23 INFO  : Hardware design and registers information is loaded from 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa'.
+13:11:23 INFO  : 'configparams force-mem-access 1' command is executed.
+13:11:23 INFO  : Context for 'APU' is selected.
+13:11:23 INFO  : Boot mode is read from the target.
+13:11:23 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+13:11:23 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+13:11:24 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf' is downloaded to processor 'psu_cortexa53_0'.
+13:11:24 INFO  : 'set bp_11_24_fsbl_bp [bpadd -addr &XFsbl_Exit]' command is executed.
+13:11:25 INFO  : 'con -block -timeout 60' command is executed.
+13:11:25 INFO  : 'bpremove $bp_11_24_fsbl_bp' command is executed.
+13:11:25 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+13:11:25 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+13:11:26 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf' is downloaded to processor 'psu_cortexa53_0'.
+13:11:26 INFO  : 'configparams force-mem-access 0' command is executed.
+13:11:26 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+source F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -nocase -filter {name =~"APU*"}
+reset_apu
+targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}
+fpga -file D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+set mode [expr [mrd -value 0xFF5E0200] & 0xf]
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf
+set bp_11_24_fsbl_bp [bpadd -addr &XFsbl_Exit]
+con -block -timeout 60
+bpremove $bp_11_24_fsbl_bp
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+13:11:26 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+13:11:26 INFO  : 'con' command is executed.
+13:11:26 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A53*#0"}
+con
+----------------End of Script----------------
+
+13:11:26 INFO  : Launch script is exported to file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_system\_ide\scripts\debugger_cpu-default.tcl'
+13:18:28 INFO  : Closing '1' event editor(s) opened on performance analysis data from previous run(s).
+13:18:28 INFO  : Performance data for 'PS' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_13-18\PS_Trace_9月-23_13-18\trace'
+13:18:28 INFO  : Performance data for 'APM' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_13-18\APM_Trace_9月-23_13-18\trace'
+13:18:28 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_13-18\PS_Trace_9月-23_13-18' into  'cpu_Traces'
+13:18:28 INFO  : Attempting to open tracing file 'PS_Trace_9月-23_13-18'
+13:18:28 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_13-18\APM_Trace_9月-23_13-18' into  'cpu_Traces'
+13:18:28 INFO  : Attempting to open tracing file 'APM_Trace_9月-23_13-18'
+13:28:28 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_13-18\PS_Trace_9月-23_13-18\trace'
+13:28:28 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_13-18\APM_Trace_9月-23_13-18\trace'
+14:11:33 INFO  : Hardware specification for platform project 'top' is updated.
+14:11:43 INFO  : Result from executing command 'getProjects': top
+14:11:43 INFO  : Result from executing command 'getPlatforms': top|D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/top.xpfm
+14:11:44 INFO  : Checking for BSP changes to sync application flags for project 'cpu'...
+14:11:51 INFO  : The hardware specfication used by project 'cpu' is out of sync with the platform. Resource files extracted from the hardware specfiication will be updated.
+14:11:51 INFO  : The file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\bitstream\top.bit' stored in project is removed.
+14:11:51 INFO  : The file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\bitstream\top.mmi' stored in project is removed.
+14:11:51 INFO  : The updated bitstream files are copied from platform to folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\bitstream' in project 'cpu'.
+14:11:51 INFO  : The file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\psinit\psu_init.tcl' stored in project is removed.
+14:11:51 INFO  : The updated ps init files are copied from platform to folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\psinit' in project 'cpu'.
+14:12:17 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_13-18\PS_Trace_9月-23_13-18\trace'
+14:12:17 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_13-18\APM_Trace_9月-23_13-18\trace'
+14:12:17 INFO  : Disconnected from the channel tcfchan#1.
+14:12:18 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+14:12:18 INFO  : Jtag cable 'Digilent JTAG-HS3 210299947713' is selected.
+14:12:18 INFO  : 'jtag frequency' command is executed.
+14:12:18 INFO  : Sourcing of 'F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl' is done.
+14:12:18 INFO  : Context for 'APU' is selected.
+14:12:19 INFO  : System reset is completed.
+14:12:22 INFO  : 'after 3000' command is executed.
+14:12:22 INFO  : Context for 'APU' is selected.
+14:12:22 INFO  : Cleared APU and A53 resets
+14:12:23 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}' command is executed.
+14:12:28 INFO  : Device configured successfully with "D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit"
+14:12:28 INFO  : Context for 'APU' is selected.
+14:12:28 INFO  : Hardware design and registers information is loaded from 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa'.
+14:12:28 INFO  : 'configparams force-mem-access 1' command is executed.
+14:12:28 INFO  : Context for 'APU' is selected.
+14:12:28 INFO  : Boot mode is read from the target.
+14:12:28 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+14:12:28 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+14:12:29 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf' is downloaded to processor 'psu_cortexa53_0'.
+14:12:29 INFO  : 'set bp_12_29_fsbl_bp [bpadd -addr &XFsbl_Exit]' command is executed.
+14:12:30 INFO  : 'con -block -timeout 60' command is executed.
+14:12:30 INFO  : 'bpremove $bp_12_29_fsbl_bp' command is executed.
+14:12:30 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+14:12:30 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+14:12:30 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf' is downloaded to processor 'psu_cortexa53_0'.
+14:12:30 INFO  : 'configparams force-mem-access 0' command is executed.
+14:12:30 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+source F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -nocase -filter {name =~"APU*"}
+reset_apu
+targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}
+fpga -file D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+set mode [expr [mrd -value 0xFF5E0200] & 0xf]
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf
+set bp_12_29_fsbl_bp [bpadd -addr &XFsbl_Exit]
+con -block -timeout 60
+bpremove $bp_12_29_fsbl_bp
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+14:12:30 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+14:12:30 INFO  : 'con' command is executed.
+14:12:30 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A53*#0"}
+con
+----------------End of Script----------------
+
+14:12:30 INFO  : Launch script is exported to file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_system\_ide\scripts\debugger_cpu-default.tcl'
+14:12:37 INFO  : Closing '3' event editor(s) opened on performance analysis data from previous run(s).
+14:12:37 INFO  : Performance data for 'PS' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_14-12\PS_Trace_9月-23_14-12\trace'
+14:12:37 INFO  : Performance data for 'APM' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_14-12\APM_Trace_9月-23_14-12\trace'
+14:12:37 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_14-12\PS_Trace_9月-23_14-12' into  'cpu_Traces'
+14:12:37 INFO  : Attempting to open tracing file 'PS_Trace_9月-23_14-12'
+14:12:37 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_14-12\APM_Trace_9月-23_14-12' into  'cpu_Traces'
+14:12:37 INFO  : Attempting to open tracing file 'APM_Trace_9月-23_14-12'
+14:22:37 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_14-12\PS_Trace_9月-23_14-12\trace'
+14:22:37 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_14-12\APM_Trace_9月-23_14-12\trace'
+14:50:47 INFO  : Hardware specification for platform project 'top' is updated.
+14:51:03 INFO  : Result from executing command 'getProjects': top
+14:51:03 INFO  : Result from executing command 'getPlatforms': top|D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/top.xpfm
+14:51:03 INFO  : Checking for BSP changes to sync application flags for project 'cpu'...
+14:51:09 INFO  : The hardware specfication used by project 'cpu' is out of sync with the platform. Resource files extracted from the hardware specfiication will be updated.
+14:51:09 INFO  : The file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\bitstream\top.bit' stored in project is removed.
+14:51:09 INFO  : The file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\bitstream\top.mmi' stored in project is removed.
+14:51:09 INFO  : The updated bitstream files are copied from platform to folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\bitstream' in project 'cpu'.
+14:51:09 INFO  : The file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\psinit\psu_init.tcl' stored in project is removed.
+14:51:10 INFO  : The updated ps init files are copied from platform to folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\psinit' in project 'cpu'.
+14:51:33 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_14-12\PS_Trace_9月-23_14-12\trace'
+14:51:33 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_14-12\APM_Trace_9月-23_14-12\trace'
+14:51:33 INFO  : Disconnected from the channel tcfchan#4.
+14:51:34 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+14:51:34 INFO  : Jtag cable 'Digilent JTAG-HS3 210299947713' is selected.
+14:51:34 INFO  : 'jtag frequency' command is executed.
+14:51:34 INFO  : Sourcing of 'F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl' is done.
+14:51:34 INFO  : Context for 'APU' is selected.
+14:51:35 INFO  : System reset is completed.
+14:51:38 INFO  : 'after 3000' command is executed.
+14:51:38 INFO  : Context for 'APU' is selected.
+14:51:38 INFO  : Cleared APU and A53 resets
+14:51:38 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}' command is executed.
+14:51:44 INFO  : Device configured successfully with "D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit"
+14:51:44 INFO  : Context for 'APU' is selected.
+14:51:44 INFO  : Hardware design and registers information is loaded from 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa'.
+14:51:44 INFO  : 'configparams force-mem-access 1' command is executed.
+14:51:44 INFO  : Context for 'APU' is selected.
+14:51:44 INFO  : Boot mode is read from the target.
+14:51:44 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+14:51:44 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+14:51:45 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf' is downloaded to processor 'psu_cortexa53_0'.
+14:51:45 INFO  : 'set bp_51_45_fsbl_bp [bpadd -addr &XFsbl_Exit]' command is executed.
+14:51:46 INFO  : 'con -block -timeout 60' command is executed.
+14:51:46 INFO  : 'bpremove $bp_51_45_fsbl_bp' command is executed.
+14:51:46 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+14:51:46 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+14:51:46 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf' is downloaded to processor 'psu_cortexa53_0'.
+14:51:46 INFO  : 'configparams force-mem-access 0' command is executed.
+14:51:46 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+source F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -nocase -filter {name =~"APU*"}
+reset_apu
+targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}
+fpga -file D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+set mode [expr [mrd -value 0xFF5E0200] & 0xf]
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf
+set bp_51_45_fsbl_bp [bpadd -addr &XFsbl_Exit]
+con -block -timeout 60
+bpremove $bp_51_45_fsbl_bp
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+14:51:46 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+14:51:46 INFO  : 'con' command is executed.
+14:51:46 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A53*#0"}
+con
+----------------End of Script----------------
+
+14:51:46 INFO  : Launch script is exported to file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_system\_ide\scripts\debugger_cpu-default.tcl'
+14:51:50 INFO  : Closing '2' event editor(s) opened on performance analysis data from previous run(s).
+14:51:50 INFO  : Performance data for 'PS' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_14-51\PS_Trace_9月-23_14-51\trace'
+14:51:50 INFO  : Performance data for 'APM' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_14-51\APM_Trace_9月-23_14-51\trace'
+14:51:51 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_14-51\PS_Trace_9月-23_14-51' into  'cpu_Traces'
+14:51:51 INFO  : Attempting to open tracing file 'PS_Trace_9月-23_14-51'
+14:51:51 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_14-51\APM_Trace_9月-23_14-51' into  'cpu_Traces'
+14:51:51 INFO  : Attempting to open tracing file 'APM_Trace_9月-23_14-51'
+15:01:50 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_14-51\PS_Trace_9月-23_14-51\trace'
+15:01:50 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_14-51\APM_Trace_9月-23_14-51\trace'
+15:37:34 INFO  : Hardware specification for platform project 'top' is updated.
+15:37:41 INFO  : Result from executing command 'getProjects': top
+15:37:41 INFO  : Result from executing command 'getPlatforms': top|D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/top.xpfm
+15:37:41 INFO  : Checking for BSP changes to sync application flags for project 'cpu'...
+15:37:47 INFO  : The hardware specfication used by project 'cpu' is out of sync with the platform. Resource files extracted from the hardware specfiication will be updated.
+15:37:47 INFO  : The file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\bitstream\top.bit' stored in project is removed.
+15:37:47 INFO  : The file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\bitstream\top.mmi' stored in project is removed.
+15:37:48 INFO  : The updated bitstream files are copied from platform to folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\bitstream' in project 'cpu'.
+15:37:48 INFO  : The file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\psinit\psu_init.tcl' stored in project is removed.
+15:37:48 INFO  : The updated ps init files are copied from platform to folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\psinit' in project 'cpu'.
+15:38:10 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_14-51\PS_Trace_9月-23_14-51\trace'
+15:38:10 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_14-51\APM_Trace_9月-23_14-51\trace'
+15:38:10 INFO  : Disconnected from the channel tcfchan#7.
+15:38:11 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+15:38:11 INFO  : Jtag cable 'Digilent JTAG-HS3 210299947713' is selected.
+15:38:11 INFO  : 'jtag frequency' command is executed.
+15:38:11 INFO  : Sourcing of 'F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl' is done.
+15:38:11 INFO  : Context for 'APU' is selected.
+15:38:12 INFO  : System reset is completed.
+15:38:15 INFO  : 'after 3000' command is executed.
+15:38:15 INFO  : Context for 'APU' is selected.
+15:38:15 INFO  : Cleared APU and A53 resets
+15:38:15 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}' command is executed.
+15:38:21 INFO  : Device configured successfully with "D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit"
+15:38:21 INFO  : Context for 'APU' is selected.
+15:38:21 INFO  : Hardware design and registers information is loaded from 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa'.
+15:38:21 INFO  : 'configparams force-mem-access 1' command is executed.
+15:38:21 INFO  : Context for 'APU' is selected.
+15:38:21 INFO  : Boot mode is read from the target.
+15:38:21 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+15:38:21 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+15:38:22 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf' is downloaded to processor 'psu_cortexa53_0'.
+15:38:22 INFO  : 'set bp_38_22_fsbl_bp [bpadd -addr &XFsbl_Exit]' command is executed.
+15:38:23 INFO  : 'con -block -timeout 60' command is executed.
+15:38:23 INFO  : 'bpremove $bp_38_22_fsbl_bp' command is executed.
+15:38:23 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+15:38:23 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+15:38:23 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf' is downloaded to processor 'psu_cortexa53_0'.
+15:38:23 INFO  : 'configparams force-mem-access 0' command is executed.
+15:38:23 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+source F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -nocase -filter {name =~"APU*"}
+reset_apu
+targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}
+fpga -file D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+set mode [expr [mrd -value 0xFF5E0200] & 0xf]
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf
+set bp_38_22_fsbl_bp [bpadd -addr &XFsbl_Exit]
+con -block -timeout 60
+bpremove $bp_38_22_fsbl_bp
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+15:38:23 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+15:38:23 INFO  : 'con' command is executed.
+15:38:23 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A53*#0"}
+con
+----------------End of Script----------------
+
+15:38:23 INFO  : Launch script is exported to file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_system\_ide\scripts\debugger_cpu-default.tcl'
+15:38:26 INFO  : Closing '2' event editor(s) opened on performance analysis data from previous run(s).
+15:38:26 INFO  : Performance data for 'PS' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_15-38\PS_Trace_9月-23_15-38\trace'
+15:38:26 INFO  : Performance data for 'APM' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_15-38\APM_Trace_9月-23_15-38\trace'
+15:38:26 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_15-38\PS_Trace_9月-23_15-38' into  'cpu_Traces'
+15:38:26 INFO  : Attempting to open tracing file 'PS_Trace_9月-23_15-38'
+15:38:26 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_15-38\APM_Trace_9月-23_15-38' into  'cpu_Traces'
+15:38:26 INFO  : Attempting to open tracing file 'APM_Trace_9月-23_15-38'
+15:48:26 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_15-38\PS_Trace_9月-23_15-38\trace'
+15:48:26 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_15-38\APM_Trace_9月-23_15-38\trace'
+16:10:43 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_15-38\PS_Trace_9月-23_15-38\trace'
+16:10:43 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_15-38\APM_Trace_9月-23_15-38\trace'
+16:10:43 INFO  : Disconnected from the channel tcfchan#10.
+16:10:44 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+16:10:44 INFO  : Jtag cable 'Digilent JTAG-HS3 210299947713' is selected.
+16:10:44 INFO  : 'jtag frequency' command is executed.
+16:10:44 INFO  : Sourcing of 'F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl' is done.
+16:10:44 INFO  : Context for 'APU' is selected.
+16:10:45 INFO  : System reset is completed.
+16:10:48 INFO  : 'after 3000' command is executed.
+16:10:48 INFO  : Context for 'APU' is selected.
+16:10:48 INFO  : Cleared APU and A53 resets
+16:10:48 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}' command is executed.
+16:10:54 INFO  : Device configured successfully with "D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit"
+16:10:54 INFO  : Context for 'APU' is selected.
+16:10:54 INFO  : Hardware design and registers information is loaded from 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa'.
+16:10:54 INFO  : 'configparams force-mem-access 1' command is executed.
+16:10:54 INFO  : Context for 'APU' is selected.
+16:10:54 INFO  : Boot mode is read from the target.
+16:10:54 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+16:10:54 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+16:10:55 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf' is downloaded to processor 'psu_cortexa53_0'.
+16:10:55 INFO  : 'set bp_10_55_fsbl_bp [bpadd -addr &XFsbl_Exit]' command is executed.
+16:10:56 INFO  : 'con -block -timeout 60' command is executed.
+16:10:56 INFO  : 'bpremove $bp_10_55_fsbl_bp' command is executed.
+16:10:56 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+16:10:56 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+16:10:56 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf' is downloaded to processor 'psu_cortexa53_0'.
+16:10:56 INFO  : 'configparams force-mem-access 0' command is executed.
+16:10:56 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+source F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -nocase -filter {name =~"APU*"}
+reset_apu
+targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}
+fpga -file D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+set mode [expr [mrd -value 0xFF5E0200] & 0xf]
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf
+set bp_10_55_fsbl_bp [bpadd -addr &XFsbl_Exit]
+con -block -timeout 60
+bpremove $bp_10_55_fsbl_bp
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+16:10:56 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+16:10:56 INFO  : 'con' command is executed.
+16:10:56 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A53*#0"}
+con
+----------------End of Script----------------
+
+16:10:56 INFO  : Launch script is exported to file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_system\_ide\scripts\debugger_cpu-default.tcl'
+16:11:05 INFO  : Closing '2' event editor(s) opened on performance analysis data from previous run(s).
+16:11:06 INFO  : Performance data for 'PS' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_16-11\PS_Trace_9月-23_16-11\trace'
+16:11:06 INFO  : Performance data for 'APM' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_16-11\APM_Trace_9月-23_16-11\trace'
+16:11:06 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_16-11\PS_Trace_9月-23_16-11' into  'cpu_Traces'
+16:11:06 INFO  : Attempting to open tracing file 'PS_Trace_9月-23_16-11'
+16:11:06 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_16-11\APM_Trace_9月-23_16-11' into  'cpu_Traces'
+16:11:06 INFO  : Attempting to open tracing file 'APM_Trace_9月-23_16-11'
+16:21:06 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_16-11\PS_Trace_9月-23_16-11\trace'
+16:21:06 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_16-11\APM_Trace_9月-23_16-11\trace'
+16:28:08 INFO  : Hardware specification for platform project 'top' is updated.
+16:28:16 INFO  : Result from executing command 'getProjects': top
+16:28:16 INFO  : Result from executing command 'getPlatforms': top|D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/top.xpfm
+16:28:17 INFO  : Checking for BSP changes to sync application flags for project 'cpu'...
+16:28:22 INFO  : The hardware specfication used by project 'cpu' is out of sync with the platform. Resource files extracted from the hardware specfiication will be updated.
+16:28:22 INFO  : The file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\bitstream\top.bit' stored in project is removed.
+16:28:22 INFO  : The file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\bitstream\top.mmi' stored in project is removed.
+16:28:23 INFO  : The updated bitstream files are copied from platform to folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\bitstream' in project 'cpu'.
+16:28:23 INFO  : The file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\psinit\psu_init.tcl' stored in project is removed.
+16:28:23 INFO  : The updated ps init files are copied from platform to folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\psinit' in project 'cpu'.
+16:28:55 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_16-11\PS_Trace_9月-23_16-11\trace'
+16:28:55 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_16-11\APM_Trace_9月-23_16-11\trace'
+16:28:55 INFO  : Disconnected from the channel tcfchan#11.
+16:28:56 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+16:28:57 INFO  : Jtag cable 'Digilent JTAG-HS3 210299947713' is selected.
+16:28:57 INFO  : 'jtag frequency' command is executed.
+16:28:57 INFO  : Sourcing of 'F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl' is done.
+16:28:57 INFO  : Context for 'APU' is selected.
+16:28:58 INFO  : System reset is completed.
+16:29:01 INFO  : 'after 3000' command is executed.
+16:29:01 INFO  : Context for 'APU' is selected.
+16:29:01 INFO  : Cleared APU and A53 resets
+16:29:01 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}' command is executed.
+16:29:07 INFO  : Device configured successfully with "D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit"
+16:29:07 INFO  : Context for 'APU' is selected.
+16:29:07 INFO  : Hardware design and registers information is loaded from 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa'.
+16:29:07 INFO  : 'configparams force-mem-access 1' command is executed.
+16:29:07 INFO  : Context for 'APU' is selected.
+16:29:07 INFO  : Boot mode is read from the target.
+16:29:07 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+16:29:07 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+16:29:08 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf' is downloaded to processor 'psu_cortexa53_0'.
+16:29:08 INFO  : 'set bp_29_8_fsbl_bp [bpadd -addr &XFsbl_Exit]' command is executed.
+16:29:09 INFO  : 'con -block -timeout 60' command is executed.
+16:29:09 INFO  : 'bpremove $bp_29_8_fsbl_bp' command is executed.
+16:29:09 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+16:29:09 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+16:29:09 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf' is downloaded to processor 'psu_cortexa53_0'.
+16:29:09 INFO  : 'configparams force-mem-access 0' command is executed.
+16:29:09 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+source F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -nocase -filter {name =~"APU*"}
+reset_apu
+targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}
+fpga -file D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+set mode [expr [mrd -value 0xFF5E0200] & 0xf]
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf
+set bp_29_8_fsbl_bp [bpadd -addr &XFsbl_Exit]
+con -block -timeout 60
+bpremove $bp_29_8_fsbl_bp
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+16:29:10 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+16:29:10 INFO  : 'con' command is executed.
+16:29:10 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A53*#0"}
+con
+----------------End of Script----------------
+
+16:29:10 INFO  : Launch script is exported to file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_system\_ide\scripts\debugger_cpu-default.tcl'
+16:29:13 INFO  : Closing '2' event editor(s) opened on performance analysis data from previous run(s).
+16:29:13 INFO  : Performance data for 'PS' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_16-29\PS_Trace_9月-23_16-29\trace'
+16:29:13 INFO  : Performance data for 'APM' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_16-29\APM_Trace_9月-23_16-29\trace'
+16:29:13 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_16-29\PS_Trace_9月-23_16-29' into  'cpu_Traces'
+16:29:13 INFO  : Attempting to open tracing file 'PS_Trace_9月-23_16-29'
+16:29:13 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_16-29\APM_Trace_9月-23_16-29' into  'cpu_Traces'
+16:29:13 INFO  : Attempting to open tracing file 'APM_Trace_9月-23_16-29'
+16:39:13 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_16-29\PS_Trace_9月-23_16-29\trace'
+16:39:13 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_16-29\APM_Trace_9月-23_16-29\trace'
+17:41:54 INFO  : Hardware specification for platform project 'top' is updated.
+17:42:04 INFO  : Result from executing command 'getProjects': top
+17:42:04 INFO  : Result from executing command 'getPlatforms': top|D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/top.xpfm
+17:42:04 INFO  : Checking for BSP changes to sync application flags for project 'cpu'...
+17:42:11 INFO  : The hardware specfication used by project 'cpu' is out of sync with the platform. Resource files extracted from the hardware specfiication will be updated.
+17:42:11 INFO  : The file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\bitstream\top.bit' stored in project is removed.
+17:42:11 INFO  : The file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\bitstream\top.mmi' stored in project is removed.
+17:42:11 INFO  : The updated bitstream files are copied from platform to folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\bitstream' in project 'cpu'.
+17:42:11 INFO  : The file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\psinit\psu_init.tcl' stored in project is removed.
+17:42:12 INFO  : The updated ps init files are copied from platform to folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\psinit' in project 'cpu'.
+17:44:06 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_16-29\PS_Trace_9月-23_16-29\trace'
+17:44:06 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_16-29\APM_Trace_9月-23_16-29\trace'
+17:44:06 INFO  : Disconnected from the channel tcfchan#14.
+17:44:08 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+17:44:08 INFO  : Jtag cable 'Digilent JTAG-HS3 210299947713' is selected.
+17:44:08 INFO  : 'jtag frequency' command is executed.
+17:44:08 INFO  : Sourcing of 'F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl' is done.
+17:44:08 INFO  : Context for 'APU' is selected.
+17:44:09 INFO  : System reset is completed.
+17:44:12 INFO  : 'after 3000' command is executed.
+17:44:12 INFO  : Context for 'APU' is selected.
+17:44:12 INFO  : Cleared APU and A53 resets
+17:44:12 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}' command is executed.
+17:44:18 INFO  : Device configured successfully with "D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit"
+17:44:18 INFO  : Context for 'APU' is selected.
+17:44:18 INFO  : Hardware design and registers information is loaded from 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa'.
+17:44:18 INFO  : 'configparams force-mem-access 1' command is executed.
+17:44:18 INFO  : Context for 'APU' is selected.
+17:44:18 INFO  : Boot mode is read from the target.
+17:44:18 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+17:44:18 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+17:44:19 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf' is downloaded to processor 'psu_cortexa53_0'.
+17:44:19 INFO  : 'set bp_44_19_fsbl_bp [bpadd -addr &XFsbl_Exit]' command is executed.
+17:44:20 INFO  : 'con -block -timeout 60' command is executed.
+17:44:20 INFO  : 'bpremove $bp_44_19_fsbl_bp' command is executed.
+17:44:20 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+17:44:20 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+17:44:20 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf' is downloaded to processor 'psu_cortexa53_0'.
+17:44:20 INFO  : 'configparams force-mem-access 0' command is executed.
+17:44:20 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+source F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -nocase -filter {name =~"APU*"}
+reset_apu
+targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}
+fpga -file D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+set mode [expr [mrd -value 0xFF5E0200] & 0xf]
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf
+set bp_44_19_fsbl_bp [bpadd -addr &XFsbl_Exit]
+con -block -timeout 60
+bpremove $bp_44_19_fsbl_bp
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+17:44:20 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+17:44:20 INFO  : 'con' command is executed.
+17:44:20 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A53*#0"}
+con
+----------------End of Script----------------
+
+17:44:20 INFO  : Launch script is exported to file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_system\_ide\scripts\debugger_cpu-default.tcl'
+17:44:26 INFO  : Closing '2' event editor(s) opened on performance analysis data from previous run(s).
+17:44:26 INFO  : Performance data for 'PS' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_17-44\PS_Trace_9月-23_17-44\trace'
+17:44:26 INFO  : Performance data for 'APM' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_17-44\APM_Trace_9月-23_17-44\trace'
+17:44:27 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_17-44\PS_Trace_9月-23_17-44' into  'cpu_Traces'
+17:44:27 INFO  : Attempting to open tracing file 'PS_Trace_9月-23_17-44'
+17:44:27 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_17-44\APM_Trace_9月-23_17-44' into  'cpu_Traces'
+17:44:27 INFO  : Attempting to open tracing file 'APM_Trace_9月-23_17-44'
+17:45:46 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_17-44\PS_Trace_9月-23_17-44\trace'
+17:45:46 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_17-44\APM_Trace_9月-23_17-44\trace'
+17:45:46 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_17-44\PS_Trace_9月-23_17-44\trace'
+17:45:46 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-23_17-44\APM_Trace_9月-23_17-44\trace'
+17:45:46 INFO  : Disconnected from the channel tcfchan#17.
+13:59:00 INFO  : Launching XSCT server: xsct.bat -n  -interactive D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\temp_xsdb_launch_script.tcl
+13:59:03 INFO  : XSCT server has started successfully.
+13:59:03 INFO  : Successfully done setting XSCT server connection channel  
+13:59:03 INFO  : plnx-install-location is set to ''
+13:59:03 INFO  : Successfully done setting workspace for the tool. 
+13:59:07 INFO  : Platform repository initialization has completed.
+13:59:08 INFO  : Registering command handlers for Vitis TCF services
+13:59:10 INFO  : Successfully done query RDI_DATADIR 
+13:59:43 INFO  : Hardware specification for platform project 'top' is updated.
+13:59:51 INFO  : Result from executing command 'getProjects': top
+13:59:51 INFO  : Result from executing command 'getPlatforms': top|D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/top.xpfm
+13:59:52 INFO  : Checking for BSP changes to sync application flags for project 'cpu'...
+13:59:59 INFO  : The hardware specfication used by project 'cpu' is out of sync with the platform. Resource files extracted from the hardware specfiication will be updated.
+13:59:59 INFO  : The file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\bitstream\top.bit' stored in project is removed.
+13:59:59 INFO  : The file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\bitstream\top.mmi' stored in project is removed.
+13:59:59 INFO  : The updated bitstream files are copied from platform to folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\bitstream' in project 'cpu'.
+13:59:59 INFO  : The file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\psinit\psu_init.tcl' stored in project is removed.
+14:00:00 INFO  : The updated ps init files are copied from platform to folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu\_ide\psinit' in project 'cpu'.
+14:00:23 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+14:00:23 INFO  : Jtag cable 'Digilent JTAG-HS3 210299947713' is selected.
+14:00:23 INFO  : 'jtag frequency' command is executed.
+14:00:23 INFO  : Sourcing of 'F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl' is done.
+14:00:23 INFO  : Context for 'APU' is selected.
+14:00:24 INFO  : System reset is completed.
+14:00:27 INFO  : 'after 3000' command is executed.
+14:00:27 INFO  : Context for 'APU' is selected.
+14:00:27 INFO  : Cleared APU and A53 resets
+14:00:28 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}' command is executed.
+14:00:33 INFO  : Device configured successfully with "D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit"
+14:00:33 INFO  : Context for 'APU' is selected.
+14:00:33 INFO  : Hardware design and registers information is loaded from 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa'.
+14:00:33 INFO  : 'configparams force-mem-access 1' command is executed.
+14:00:33 INFO  : Context for 'APU' is selected.
+14:00:33 INFO  : Boot mode is read from the target.
+14:00:33 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+14:00:33 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+14:00:34 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf' is downloaded to processor 'psu_cortexa53_0'.
+14:00:34 INFO  : 'set bp_0_34_fsbl_bp [bpadd -addr &XFsbl_Exit]' command is executed.
+14:00:35 INFO  : 'con -block -timeout 60' command is executed.
+14:00:35 INFO  : 'bpremove $bp_0_34_fsbl_bp' command is executed.
+14:00:35 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+14:00:35 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+14:00:35 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf' is downloaded to processor 'psu_cortexa53_0'.
+14:00:35 INFO  : 'configparams force-mem-access 0' command is executed.
+14:00:35 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+source F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -nocase -filter {name =~"APU*"}
+reset_apu
+targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}
+fpga -file D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+set mode [expr [mrd -value 0xFF5E0200] & 0xf]
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf
+set bp_0_34_fsbl_bp [bpadd -addr &XFsbl_Exit]
+con -block -timeout 60
+bpremove $bp_0_34_fsbl_bp
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+14:00:35 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+14:00:36 INFO  : 'con' command is executed.
+14:00:36 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A53*#0"}
+con
+----------------End of Script----------------
+
+14:00:36 INFO  : Launch script is exported to file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_system\_ide\scripts\debugger_cpu-default.tcl'
+14:00:42 INFO  : Closing '1' event editor(s) opened on performance analysis data from previous run(s).
+14:00:42 INFO  : Performance data for 'PS' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-25_14-00\PS_Trace_9月-25_14-00\trace'
+14:00:42 INFO  : Performance data for 'APM' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-25_14-00\APM_Trace_9月-25_14-00\trace'
+14:00:43 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-25_14-00\PS_Trace_9月-25_14-00' into  'cpu_Traces'
+14:00:43 INFO  : Attempting to open tracing file 'PS_Trace_9月-25_14-00'
+14:00:43 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-25_14-00\APM_Trace_9月-25_14-00' into  'cpu_Traces'
+14:00:43 INFO  : Attempting to open tracing file 'APM_Trace_9月-25_14-00'
+14:07:17 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-25_14-00\PS_Trace_9月-25_14-00\trace'
+14:07:17 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-25_14-00\APM_Trace_9月-25_14-00\trace'
+14:07:17 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-25_14-00\PS_Trace_9月-25_14-00\trace'
+14:07:17 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-25_14-00\APM_Trace_9月-25_14-00\trace'
+14:07:17 INFO  : Disconnected from the channel tcfchan#3.
+15:07:22 INFO  : Launching XSCT server: xsct.bat -n  -interactive D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\temp_xsdb_launch_script.tcl
+15:07:24 INFO  : XSCT server has started successfully.
+15:07:25 INFO  : Successfully done setting XSCT server connection channel  
+15:07:25 INFO  : plnx-install-location is set to ''
+15:07:25 INFO  : Successfully done setting workspace for the tool. 
+15:07:27 INFO  : Platform repository initialization has completed.
+15:07:27 INFO  : Successfully done query RDI_DATADIR 
+15:07:27 INFO  : Registering command handlers for Vitis TCF services
+15:08:24 INFO  : Hardware specification for platform project 'top' is updated.
+15:08:40 INFO  : Result from executing command 'getProjects': top
+15:08:40 INFO  : Result from executing command 'getPlatforms': top|D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/top.xpfm
+15:08:41 INFO  : Checking for BSP changes to sync application flags for project 'cpu'...
+15:09:13 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+15:09:13 INFO  : Jtag cable 'Digilent JTAG-HS3 210299947713' is selected.
+15:09:13 INFO  : 'jtag frequency' command is executed.
+15:09:13 INFO  : Sourcing of 'F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl' is done.
+15:09:13 INFO  : Context for 'APU' is selected.
+15:09:14 INFO  : System reset is completed.
+15:09:17 INFO  : 'after 3000' command is executed.
+15:09:17 INFO  : Context for 'APU' is selected.
+15:09:17 INFO  : Cleared APU and A53 resets
+15:09:17 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}' command is executed.
+15:09:23 INFO  : Device configured successfully with "D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit"
+15:09:23 INFO  : Context for 'APU' is selected.
+15:09:23 INFO  : Hardware design and registers information is loaded from 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa'.
+15:09:23 INFO  : 'configparams force-mem-access 1' command is executed.
+15:09:23 INFO  : Context for 'APU' is selected.
+15:09:23 INFO  : Boot mode is read from the target.
+15:09:23 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+15:09:23 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+15:09:24 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf' is downloaded to processor 'psu_cortexa53_0'.
+15:09:24 INFO  : 'set bp_9_24_fsbl_bp [bpadd -addr &XFsbl_Exit]' command is executed.
+15:09:25 INFO  : 'con -block -timeout 60' command is executed.
+15:09:25 INFO  : 'bpremove $bp_9_24_fsbl_bp' command is executed.
+15:09:25 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+15:09:25 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+15:09:25 INFO  : The application 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf' is downloaded to processor 'psu_cortexa53_0'.
+15:09:25 INFO  : 'configparams force-mem-access 0' command is executed.
+15:09:25 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+source F:/Vivado20.2/Vitis/2020.2/scripts/vitis/util/zynqmp_utils.tcl
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -nocase -filter {name =~"APU*"}
+reset_apu
+targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299947713" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299947713-14750093-0"}
+fpga -file D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/top.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+set mode [expr [mrd -value 0xFF5E0200] & 0xf]
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/sw/top/boot/fsbl.elf
+set bp_9_24_fsbl_bp [bpadd -addr &XFsbl_Exit]
+con -block -timeout 60
+bpremove $bp_9_24_fsbl_bp
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+15:09:25 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+15:09:25 INFO  : 'con' command is executed.
+15:09:25 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A53*#0"}
+con
+----------------End of Script----------------
+
+15:09:25 INFO  : Launch script is exported to file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_system\_ide\scripts\debugger_cpu-default.tcl'
+15:09:35 INFO  : Closing '1' event editor(s) opened on performance analysis data from previous run(s).
+15:09:35 INFO  : Performance data for 'PS' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-25_15-09\PS_Trace_9月-25_15-09\trace'
+15:09:35 INFO  : Performance data for 'APM' will be exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-25_15-09\APM_Trace_9月-25_15-09\trace'
+15:09:35 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-25_15-09\PS_Trace_9月-25_15-09' into  'cpu_Traces'
+15:09:35 INFO  : Attempting to open tracing file 'PS_Trace_9月-25_15-09'
+15:09:35 INFO  : Added tracing folder 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-25_15-09\APM_Trace_9月-25_15-09' into  'cpu_Traces'
+15:09:35 INFO  : Attempting to open tracing file 'APM_Trace_9月-25_15-09'
+15:14:08 ERROR : An unexpected error occurred while reading performance counters from hardware server.Invalid DAP IDCODE fffffffc. Invalid DAP ACK value: 4
+15:14:08 WARN  : Received empty data from hardware server while reading PS & APM counters.
+15:14:08 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-25_15-09\PS_Trace_9月-25_15-09\trace'
+15:14:08 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-25_15-09\APM_Trace_9月-25_15-09\trace'
+15:14:17 INFO  : Performance data for 'PS' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-25_15-09\PS_Trace_9月-25_15-09\trace'
+15:14:17 INFO  : Performance data for 'APM (PS Master)' has been exported to the file 'D:\Users\Administrator\Desktop\FILE\DDR4_TEST\prj\vitis\cpu_Traces\Traces\Run_9月-25_15-09\APM_Trace_9月-25_15-09\trace'
+15:14:17 INFO  : Disconnected from the channel tcfchan#3.

@@ -1,0 +1,4 @@
+vhdl xil_defaultlib  \
+"../../../../../IP/vga/sim/vga.vhd" \
+
+nosort

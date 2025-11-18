@@ -1,0 +1,10 @@
+15:08:46 **** Incremental Build of configuration Debug for project cpu_system ****
+make all 
+Generating bif file for the system project
+generate_system_bif.bat 45702 D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/top.xpfm standalone_psu_cortexa53_0 D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu_system/Debug/system.bif
+sdcard_gen --xpfm D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/top.xpfm --sys_config top --bif D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu_system/Debug/system.bif --bitstream D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit --elf D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/Debug/cpu.elf,psu_cortexa53_0
+creating BOOT.BIN using D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu/_ide/bitstream/top.bit
+Running F:/Vivado20.2/Vitis/2020.2/bin/bootgen -arch zynqmp -image D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu_system/Debug/sd_card_temp/boot.bif -w -o i BOOT.BIN
+
+15:08:54 Build Finished (took 7s.743ms)
+

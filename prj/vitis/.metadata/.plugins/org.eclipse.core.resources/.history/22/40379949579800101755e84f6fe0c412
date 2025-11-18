@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ASCII"?>
+<sdkproject:SdkProject xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sdkproject="http://www.xilinx.com/sdkproject" name="cpu" location="D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/cpu" platform="D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/vitis/top/export/top/top.xpfm" platformUID="xilinx:::0.0(custom)" systemProject="cpu_system" sysConfig="top" runtime="cpp" cpu="standalone_psu_cortexa53_0" cpuInstance="psu_cortexa53_0" os="standalone" mssSignature="5eeecd4ed1031d41e512ae01d175c0ea">
+  <configuration name="Debug" id="xilinx.gnu.arm.a53.exe.debug.1011932649">
+    <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
+    <lastBuildOptions xsi:type="sdkproject:SdkOptions"/>
+  </configuration>
+  <configuration name="Release" id="xilinx.gnu.arm.a53.exe.release.366984805" dirty="true">
+    <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
+  </configuration>
+  <template appTemplateName="empty_application"/>
+</sdkproject:SdkProject>

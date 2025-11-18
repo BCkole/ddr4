@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Vivado v2020.2 (64-bit)
+# SW Build 3064766 on Wed Nov 18 09:12:45 MST 2020
+# IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
+# Start of session at: Tue Sep 23 17:27:06 2025
+# Process ID: 65672
+# Current directory: D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/fifo_rd_256_32_synth_1
+# Command line: vivado.exe -log fifo_rd_256_32.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source fifo_rd_256_32.tcl
+# Log file: D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/fifo_rd_256_32_synth_1/fifo_rd_256_32.vds
+# Journal file: D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/fifo_rd_256_32_synth_1\vivado.jou
+#-----------------------------------------------------------
+source fifo_rd_256_32.tcl -notrace

@@ -1,0 +1,614 @@
+#-----------------------------------------------------------
+# Vivado v2020.2 (64-bit)
+# SW Build 3064766 on Wed Nov 18 09:12:45 MST 2020
+# IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
+# Start of session at: Thu Sep 25 13:44:43 2025
+# Process ID: 39136
+# Current directory: D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1
+# Command line: vivado.exe -log top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source top.tcl
+# Log file: D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/top.vds
+# Journal file: D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1\vivado.jou
+#-----------------------------------------------------------
+source top.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'd:/Users/Administrator/Desktop/FILE/DDR4_TEST/IP/init_done_sys'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'F:/Vivado20.2/Vivado/2020.2/data/ip'.
+Command: synth_design -top top -part xczu15eg-ffvb1156-2-i
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xczu15eg'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu15eg'
+INFO: [Device 21-403] Loading part xczu15eg-ffvb1156-2-i
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 41260
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 1840.012 ; gain = 122.734
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'top' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/top.v:23]
+INFO: [Synth 8-6157] synthesizing module 'clk_global' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/clk_global_stub.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'clk_global' (1#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/clk_global_stub.v:5]
+INFO: [Synth 8-6157] synthesizing module 'clk_vga' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/clk_vga_stub.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'clk_vga' (2#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/clk_vga_stub.v:5]
+INFO: [Synth 8-6157] synthesizing module 'img_gen' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/img_gen.v:3]
+	Parameter ACTIVE_IW bound to: 1280 - type: integer 
+	Parameter ACTIVE_IH bound to: 1024 - type: integer 
+	Parameter TOTAL_IW bound to: 1500 - type: integer 
+	Parameter TOTAL_IH bound to: 1111 - type: integer 
+	Parameter H_START bound to: 5 - type: integer 
+	Parameter V_START bound to: 5 - type: integer 
+WARNING: [Synth 8-6896] loop limit (65536) exceeded inside initial block, initial block items will be ignored [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/img_gen.v:26]
+INFO: [Synth 8-6155] done synthesizing module 'img_gen' (3#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/img_gen.v:3]
+INFO: [Synth 8-6157] synthesizing module 'ddr_buf' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:23]
+INFO: [Synth 8-6157] synthesizing module 'axi_dma' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/axi_dma.v:1]
+	Parameter AXI_ADDR_WIDTH bound to: 32 - type: integer 
+	Parameter AXI_BUF_SIZE bound to: 3 - type: integer 
+	Parameter AXI_ADDR_BASE bound to: 16777216 - type: integer 
+	Parameter WR_CH_EN bound to: 1 - type: integer 
+	Parameter WR_BURST_LEN bound to: 160 - type: integer 
+	Parameter WR_DATA_WIDTH bound to: 256 - type: integer 
+	Parameter WR_IW bound to: 1280 - type: integer 
+	Parameter WR_IH bound to: 1024 - type: integer 
+	Parameter RD_CH_EN bound to: 1 - type: integer 
+	Parameter RD_BURST_LEN bound to: 160 - type: integer 
+	Parameter RD_DATA_WIDTH bound to: 256 - type: integer 
+	Parameter RD_IW bound to: 1280 - type: integer 
+	Parameter RD_IH bound to: 1024 - type: integer 
+	Parameter I_DW bound to: 32 - type: integer 
+	Parameter O_DW bound to: 32 - type: integer 
+	Parameter addr_offset bound to: 5242880 - type: integer 
+	Parameter wr_burst_bytes bound to: 5120 - type: integer 
+	Parameter rd_burst_bytes bound to: 5120 - type: integer 
+	Parameter wr_burst_times bound to: 1024 - type: integer 
+	Parameter rd_burst_times bound to: 1024 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'fifo_wr_256_256' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/fifo_wr_256_256_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'fifo_wr_256_256' (4#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/fifo_wr_256_256_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'fifo_rd_256_32' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/fifo_rd_256_32_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'fifo_rd_256_32' (5#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/fifo_rd_256_32_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'data_sync_ext' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/data_sync_ext.v:21]
+INFO: [Synth 8-6155] done synthesizing module 'data_sync_ext' (6#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/data_sync_ext.v:21]
+INFO: [Synth 8-6157] synthesizing module 'data_joint' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/data_joint.v:23]
+	Parameter IW_WIDTH bound to: 32 - type: integer 
+	Parameter OW_WIDTH bound to: 256 - type: integer 
+	Parameter num bound to: 8 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'data_joint' (7#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/data_joint.v:23]
+INFO: [Synth 8-6157] synthesizing module 'fifo_8_sys' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/fifo_8_sys_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'fifo_8_sys' (8#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/fifo_8_sys_stub.v:6]
+WARNING: [Synth 8-6104] Input port 'bit_depth' has an internal driver [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/axi_dma.v:468]
+WARNING: [Synth 8-6104] Input port 'bit_depth' has an internal driver [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/axi_dma.v:468]
+WARNING: [Synth 8-6104] Input port 'bit_depth' has an internal driver [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/axi_dma.v:468]
+WARNING: [Synth 8-6104] Input port 'bit_depth' has an internal driver [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/axi_dma.v:468]
+WARNING: [Synth 8-6104] Input port 'bit_depth' has an internal driver [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/axi_dma.v:468]
+INFO: [Synth 8-6155] done synthesizing module 'axi_dma' (9#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/axi_dma.v:1]
+WARNING: [Synth 8-689] width (1) of port connection 'M_AXI_AWADDR' does not match port width (32) of module 'axi_dma' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:136]
+WARNING: [Synth 8-689] width (1) of port connection 'M_AXI_AWLEN' does not match port width (8) of module 'axi_dma' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:137]
+WARNING: [Synth 8-689] width (1) of port connection 'M_AXI_AWSIZE' does not match port width (3) of module 'axi_dma' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:138]
+WARNING: [Synth 8-689] width (1) of port connection 'M_AXI_AWBURST' does not match port width (2) of module 'axi_dma' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:139]
+WARNING: [Synth 8-689] width (1) of port connection 'M_AXI_AWCACHE' does not match port width (4) of module 'axi_dma' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:141]
+WARNING: [Synth 8-689] width (1) of port connection 'M_AXI_AWPROT' does not match port width (3) of module 'axi_dma' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:142]
+WARNING: [Synth 8-689] width (1) of port connection 'M_AXI_AWQOS' does not match port width (4) of module 'axi_dma' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:143]
+WARNING: [Synth 8-689] width (1) of port connection 'M_AXI_WDATA' does not match port width (256) of module 'axi_dma' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:146]
+WARNING: [Synth 8-689] width (1) of port connection 'M_AXI_WSTRB' does not match port width (32) of module 'axi_dma' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:147]
+WARNING: [Synth 8-689] width (1) of port connection 'M_AXI_ARADDR' does not match port width (32) of module 'axi_dma' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:156]
+WARNING: [Synth 8-689] width (1) of port connection 'M_AXI_ARLEN' does not match port width (8) of module 'axi_dma' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:157]
+WARNING: [Synth 8-689] width (1) of port connection 'M_AXI_ARSIZE' does not match port width (3) of module 'axi_dma' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:158]
+WARNING: [Synth 8-689] width (1) of port connection 'M_AXI_ARBURST' does not match port width (2) of module 'axi_dma' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:159]
+WARNING: [Synth 8-689] width (1) of port connection 'M_AXI_ARCACHE' does not match port width (4) of module 'axi_dma' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:161]
+WARNING: [Synth 8-689] width (1) of port connection 'M_AXI_ARPROT' does not match port width (3) of module 'axi_dma' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:162]
+WARNING: [Synth 8-689] width (1) of port connection 'M_AXI_ARQOS' does not match port width (4) of module 'axi_dma' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:163]
+INFO: [Synth 8-6157] synthesizing module 'cpu_wrapper' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/hdl/cpu_wrapper.v:12]
+INFO: [Synth 8-6157] synthesizing module 'cpu' [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/synth/cpu.v:13]
+INFO: [Synth 8-6157] synthesizing module 'cpu_axi_interconnect_0_4' [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/synth/cpu.v:459]
+INFO: [Synth 8-6157] synthesizing module 's00_couplers_imp_VVZQ5C' [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/synth/cpu.v:869]
+INFO: [Synth 8-6157] synthesizing module 'cpu_auto_cc_0' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/cpu_auto_cc_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'cpu_auto_cc_0' (10#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/cpu_auto_cc_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'm_axi_awregion' of module 'cpu_auto_cc_0' is unconnected for instance 'auto_cc' [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/synth/cpu.v:1192]
+WARNING: [Synth 8-7071] port 'm_axi_arregion' of module 'cpu_auto_cc_0' is unconnected for instance 'auto_cc' [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/synth/cpu.v:1192]
+WARNING: [Synth 8-7023] instance 'auto_cc' of module 'cpu_auto_cc_0' has 82 connections declared, but only 80 given [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/synth/cpu.v:1192]
+INFO: [Synth 8-6155] done synthesizing module 's00_couplers_imp_VVZQ5C' (11#1) [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/synth/cpu.v:869]
+INFO: [Synth 8-6155] done synthesizing module 'cpu_axi_interconnect_0_4' (12#1) [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/synth/cpu.v:459]
+INFO: [Synth 8-6157] synthesizing module 'cpu_ddr4_0_0' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/cpu_ddr4_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'cpu_ddr4_0_0' (13#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/cpu_ddr4_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'dbg_clk' of module 'cpu_ddr4_0_0' is unconnected for instance 'ddr4_0' [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/synth/cpu.v:377]
+WARNING: [Synth 8-7071] port 'dbg_bus' of module 'cpu_ddr4_0_0' is unconnected for instance 'ddr4_0' [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/synth/cpu.v:377]
+WARNING: [Synth 8-7023] instance 'ddr4_0' of module 'cpu_ddr4_0_0' has 60 connections declared, but only 58 given [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/synth/cpu.v:377]
+INFO: [Synth 8-6157] synthesizing module 'cpu_init_done_sys_0_1' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/cpu_init_done_sys_0_1_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'cpu_init_done_sys_0_1' (14#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/cpu_init_done_sys_0_1_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'cpu_rst_ddr4_0_300M_0' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/cpu_rst_ddr4_0_300M_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'cpu_rst_ddr4_0_300M_0' (15#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/cpu_rst_ddr4_0_300M_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'mb_reset' of module 'cpu_rst_ddr4_0_300M_0' is unconnected for instance 'rst_ddr4_0_300M' [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/synth/cpu.v:441]
+WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'cpu_rst_ddr4_0_300M_0' is unconnected for instance 'rst_ddr4_0_300M' [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/synth/cpu.v:441]
+WARNING: [Synth 8-7071] port 'peripheral_reset' of module 'cpu_rst_ddr4_0_300M_0' is unconnected for instance 'rst_ddr4_0_300M' [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/synth/cpu.v:441]
+WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'cpu_rst_ddr4_0_300M_0' is unconnected for instance 'rst_ddr4_0_300M' [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/synth/cpu.v:441]
+WARNING: [Synth 8-7023] instance 'rst_ddr4_0_300M' of module 'cpu_rst_ddr4_0_300M_0' has 10 connections declared, but only 6 given [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/synth/cpu.v:441]
+WARNING: [Synth 8-4446] all outputs are unconnected for this instance and logic may be removed [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/synth/cpu.v:448]
+INFO: [Synth 8-6157] synthesizing module 'cpu_system_ila_0_0' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/cpu_system_ila_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'cpu_system_ila_0_0' (16#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/cpu_system_ila_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'cpu_util_vector_logic_0_1' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/cpu_util_vector_logic_0_1_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'cpu_util_vector_logic_0_1' (17#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/cpu_util_vector_logic_0_1_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'cpu_zynq_ultra_ps_e_0_0' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/cpu_zynq_ultra_ps_e_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'cpu_zynq_ultra_ps_e_0_0' (18#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/cpu_zynq_ultra_ps_e_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'cpu' (19#1) [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/synth/cpu.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'cpu_wrapper' (20#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/hdl/cpu_wrapper.v:12]
+WARNING: [Synth 8-689] width (1) of port connection 'S00_AXI_bresp' does not match port width (2) of module 'cpu_wrapper' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:225]
+WARNING: [Synth 8-689] width (1) of port connection 'S00_AXI_rdata' does not match port width (256) of module 'cpu_wrapper' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:227]
+WARNING: [Synth 8-689] width (1) of port connection 'S00_AXI_rresp' does not match port width (2) of module 'cpu_wrapper' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:231]
+WARNING: [Synth 8-7071] port 'S00_AXI_arregion' of module 'cpu_wrapper' is unconnected for instance 'u1_cpu_wrapper' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:174]
+WARNING: [Synth 8-7071] port 'S00_AXI_awregion' of module 'cpu_wrapper' is unconnected for instance 'u1_cpu_wrapper' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:174]
+WARNING: [Synth 8-7023] instance 'u1_cpu_wrapper' of module 'cpu_wrapper' has 60 connections declared, but only 58 given [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:174]
+INFO: [Synth 8-6155] done synthesizing module 'ddr_buf' (21#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/axi4_ddr/ddr_buf.v:23]
+INFO: [Synth 8-6157] synthesizing module 'vga_out' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/vga_out.v:23]
+	Parameter IW bound to: 16'b0000010100000000 
+	Parameter IH bound to: 16'b0000010000000000 
+	Parameter HL0 bound to: 16'b0000000000000000 
+	Parameter HR0 bound to: 16'b0000010100000000 
+	Parameter VU0 bound to: 16'b0000000000000000 
+	Parameter VD0 bound to: 16'b0000010000000000 
+INFO: [Synth 8-6157] synthesizing module 'vga' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/vga_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'vga' (22#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/vga_stub.v:6]
+WARNING: [Synth 8-7071] port 'sof_state' of module 'vga' is unconnected for instance 'u1_vga' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/vga_out.v:61]
+WARNING: [Synth 8-7023] instance 'u1_vga' of module 'vga' has 11 connections declared, but only 10 given [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/vga_out.v:61]
+INFO: [Synth 8-6155] done synthesizing module 'vga_out' (23#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/vga_out.v:23]
+WARNING: [Synth 8-4446] all outputs are unconnected for this instance and logic may be removed [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/top.v:195]
+INFO: [Synth 8-6157] synthesizing module 'ila_0' [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/ila_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'ila_0' (24#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/.Xil/Vivado-39136-MM-2024/realtime/ila_0_stub.v:6]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'u1_vga_out'. This will prevent further optimization [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/top.v:150]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'u2_ila_0'. This will prevent further optimization [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/top.v:195]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'u1_ddr_buf'. This will prevent further optimization [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/top.v:114]
+INFO: [Synth 8-6155] done synthesizing module 'top' (25#1) [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/src/top.v:23]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1948.738 ; gain = 231.461
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1966.660 ; gain = 249.383
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1966.660 ; gain = 249.383
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.023 . Memory (MB): peak = 1966.660 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/IP/vga/vga/vga_in_context.xdc] for cell 'u1_vga_out/u1_vga'
+Finished Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/IP/vga/vga/vga_in_context.xdc] for cell 'u1_vga_out/u1_vga'
+Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc] for cell 'u1_ddr_buf/u1_cpu_wrapper/cpu_i/ddr4_0'
+Finished Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc] for cell 'u1_ddr_buf/u1_cpu_wrapper/cpu_i/ddr4_0'
+Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_rst_ddr4_0_300M_0/cpu_rst_ddr4_0_300M_0/cpu_rst_ddr4_0_300M_0_in_context.xdc] for cell 'u1_ddr_buf/u1_cpu_wrapper/cpu_i/rst_ddr4_0_300M'
+Finished Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_rst_ddr4_0_300M_0/cpu_rst_ddr4_0_300M_0/cpu_rst_ddr4_0_300M_0_in_context.xdc] for cell 'u1_ddr_buf/u1_cpu_wrapper/cpu_i/rst_ddr4_0_300M'
+Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_util_vector_logic_0_1/cpu_util_vector_logic_0_1/cpu_util_vector_logic_0_0_in_context.xdc] for cell 'u1_ddr_buf/u1_cpu_wrapper/cpu_i/util_vector_logic_0'
+Finished Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_util_vector_logic_0_1/cpu_util_vector_logic_0_1/cpu_util_vector_logic_0_0_in_context.xdc] for cell 'u1_ddr_buf/u1_cpu_wrapper/cpu_i/util_vector_logic_0'
+Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_zynq_ultra_ps_e_0_0/cpu_zynq_ultra_ps_e_0_0/cpu_zynq_ultra_ps_e_0_0_in_context.xdc] for cell 'u1_ddr_buf/u1_cpu_wrapper/cpu_i/zynq_ultra_ps_e_0'
+Finished Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_zynq_ultra_ps_e_0_0/cpu_zynq_ultra_ps_e_0_0/cpu_zynq_ultra_ps_e_0_0_in_context.xdc] for cell 'u1_ddr_buf/u1_cpu_wrapper/cpu_i/zynq_ultra_ps_e_0'
+Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_auto_cc_0/cpu_auto_cc_0/cpu_auto_cc_1_in_context.xdc] for cell 'u1_ddr_buf/u1_cpu_wrapper/cpu_i/axi_interconnect_0/s00_couplers/auto_cc'
+Finished Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_auto_cc_0/cpu_auto_cc_0/cpu_auto_cc_1_in_context.xdc] for cell 'u1_ddr_buf/u1_cpu_wrapper/cpu_i/axi_interconnect_0/s00_couplers/auto_cc'
+Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_system_ila_0_0/cpu_system_ila_0_0/cpu_system_ila_0_0_in_context.xdc] for cell 'u1_ddr_buf/u1_cpu_wrapper/cpu_i/system_ila_0'
+Finished Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_system_ila_0_0/cpu_system_ila_0_0/cpu_system_ila_0_0_in_context.xdc] for cell 'u1_ddr_buf/u1_cpu_wrapper/cpu_i/system_ila_0'
+Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_init_done_sys_0_1/cpu_init_done_sys_0_1/cpu_init_done_sys_0_1_in_context.xdc] for cell 'u1_ddr_buf/u1_cpu_wrapper/cpu_i/init_done_sys_0'
+Finished Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_init_done_sys_0_1/cpu_init_done_sys_0_1/cpu_init_done_sys_0_1_in_context.xdc] for cell 'u1_ddr_buf/u1_cpu_wrapper/cpu_i/init_done_sys_0'
+Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/IP/fifo_wr_256_256/fifo_wr_256_256/fifo_wr_64_64_in_context.xdc] for cell 'u1_ddr_buf/u0_axi_dma/WR_EN.u1_fifo_wr_256_256'
+Finished Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/IP/fifo_wr_256_256/fifo_wr_256_256/fifo_wr_64_64_in_context.xdc] for cell 'u1_ddr_buf/u0_axi_dma/WR_EN.u1_fifo_wr_256_256'
+Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/IP/fifo_8_sys/fifo_8_sys/fifo_8_sys_in_context.xdc] for cell 'u1_ddr_buf/u0_axi_dma/u1_fifo_8_sys'
+Finished Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/IP/fifo_8_sys/fifo_8_sys/fifo_8_sys_in_context.xdc] for cell 'u1_ddr_buf/u0_axi_dma/u1_fifo_8_sys'
+Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/IP/clk_global/clk_global/clk_global_in_context.xdc] for cell 'u1_clk_global'
+Finished Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/IP/clk_global/clk_global/clk_global_in_context.xdc] for cell 'u1_clk_global'
+Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/IP/clk_vga/clk_vga/clk_vga_in_context.xdc] for cell 'u1_clk_vga'
+Finished Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/IP/clk_vga/clk_vga/clk_vga_in_context.xdc] for cell 'u1_clk_vga'
+Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/ip/ila_0/ila_0/ila_0_in_context.xdc] for cell 'u2_ila_0'
+Finished Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/ip/ila_0/ila_0/ila_0_in_context.xdc] for cell 'u2_ila_0'
+Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/IP/fifo_rd_256_32/fifo_rd_256_32/fifo_rd_256_32_in_context.xdc] for cell 'u1_ddr_buf/u0_axi_dma/RD_EN.u1_fifo_rd_256_32'
+Finished Parsing XDC File [d:/Users/Administrator/Desktop/FILE/DDR4_TEST/IP/fifo_rd_256_32/fifo_rd_256_32/fifo_rd_256_32_in_context.xdc] for cell 'u1_ddr_buf/u0_axi_dma/RD_EN.u1_fifo_rd_256_32'
+Parsing XDC File [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.srcs/constrs_1/new/pin.xdc]
+Finished Parsing XDC File [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.srcs/constrs_1/new/pin.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.srcs/constrs_1/new/pin.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Parsing XDC File [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/dont_touch.xdc]
+Finished Parsing XDC File [D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2084.328 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.011 . Memory (MB): peak = 2084.328 ; gain = 0.000
+WARNING: [Timing 38-316] Clock period '10.000' specified during out-of-context synthesis of instance 'u1_ddr_buf/u0_axi_dma/RD_EN.u1_fifo_rd_256_32' at clock pin 'rd_clk' is different from the actual clock period '9.259', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '13.468' specified during out-of-context synthesis of instance 'u1_vga_out/u1_vga' at clock pin 'clk' is different from the actual clock period '9.259', this can lead to different synthesis results.
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 2084.328 ; gain = 367.051
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xczu15eg-ffvb1156-2-i
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 2084.328 ; gain = 367.051
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_act_n. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 4).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_act_n. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 5).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_adr[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 6).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_adr[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 7).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_adr[10]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 8).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_adr[10]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 9).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_adr[11]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 10).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_adr[11]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 11).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_adr[12]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 12).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_adr[12]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 13).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_adr[13]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 14).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_adr[13]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 15).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_adr[14]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 16).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_adr[14]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 17).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_adr[15]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 18).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_adr[15]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 19).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_adr[16]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 20).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_adr[16]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 21).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_adr[1]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 22).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_adr[1]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 23).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_adr[2]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 24).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_adr[2]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 25).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_adr[3]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 26).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_adr[3]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 27).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_adr[4]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 28).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_adr[4]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 29).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_adr[5]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 30).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_adr[5]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 31).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_adr[6]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 32).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_adr[6]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 33).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_adr[7]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 34).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_adr[7]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 35).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_adr[8]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 36).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_adr[8]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 37).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_adr[9]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 38).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_adr[9]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 39).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_ba[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 40).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_ba[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 41).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_ba[1]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 42).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_ba[1]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 43).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_bg[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 44).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_bg[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 45).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_ck_c[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 46).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_ck_c[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 47).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_ck_t[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 48).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_ck_t[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 49).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_cke[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 50).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_cke[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 51).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_cs_n[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 52).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_cs_n[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 53).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dm_n[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 54).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dm_n[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 55).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dm_n[1]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 56).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dm_n[1]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 57).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dm_n[2]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 58).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dm_n[2]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 59).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dm_n[3]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 60).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dm_n[3]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 61).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 62).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 63).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[10]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 64).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[10]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 65).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[11]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 66).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[11]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 67).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[12]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 68).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[12]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 69).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[13]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 70).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[13]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 71).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[14]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 72).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[14]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 73).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[15]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 74).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[15]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 75).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[16]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 76).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[16]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 77).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[17]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 78).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[17]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 79).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[18]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 80).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[18]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 81).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[19]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 82).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[19]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 83).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[1]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 84).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[1]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 85).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[20]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 86).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[20]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 87).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[21]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 88).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[21]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 89).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[22]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 90).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[22]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 91).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[23]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 92).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[23]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 93).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[24]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 94).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[24]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 95).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[25]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 96).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[25]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 97).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[26]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 98).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[26]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 99).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[27]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 100).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[27]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 101).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[28]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 102).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[28]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 103).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[29]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 104).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[29]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 105).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[2]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 106).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[2]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 107).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[30]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 108).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[30]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 109).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[31]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 110).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[31]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 111).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[3]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 112).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[3]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 113).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[4]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 114).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[4]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 115).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[5]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 116).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[5]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 117).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[6]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 118).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[6]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 119).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[7]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 120).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[7]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 121).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[8]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 122).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[8]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 123).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dq[9]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 124).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dq[9]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 125).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dqs_c[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 126).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dqs_c[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 127).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dqs_c[1]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 128).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dqs_c[1]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 129).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dqs_c[2]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 130).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dqs_c[2]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 131).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dqs_c[3]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 132).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dqs_c[3]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 133).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dqs_t[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 134).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dqs_t[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 135).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dqs_t[1]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 136).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dqs_t[1]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 137).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dqs_t[2]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 138).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dqs_t[2]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 139).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_dqs_t[3]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 140).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_dqs_t[3]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 141).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_odt[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 142).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_odt[0]. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 143).
+Applied set_property IO_BUFFER_TYPE = NONE for DDR4_reset_n. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 144).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for DDR4_reset_n. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 145).
+Applied set_property IO_BUFFER_TYPE = NONE for sys_clk_n. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 146).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for sys_clk_n. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 147).
+Applied set_property IO_BUFFER_TYPE = NONE for sys_clk_p. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 148).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for sys_clk_p. (constraint file  d:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.gen/sources_1/bd/cpu/ip/cpu_ddr4_0_0/cpu_ddr4_0_0/cpu_ddr4_0_0_in_context.xdc, line 149).
+Applied set_property KEEP_HIERARCHY = SOFT for u1_vga_out/u1_vga. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for u1_ddr_buf/u1_cpu_wrapper/cpu_i. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for u1_ddr_buf/u1_cpu_wrapper/cpu_i/ddr4_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for u1_ddr_buf/u1_cpu_wrapper/cpu_i/rst_ddr4_0_300M. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for u1_ddr_buf/u1_cpu_wrapper/cpu_i/util_vector_logic_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for u1_ddr_buf/u1_cpu_wrapper/cpu_i/zynq_ultra_ps_e_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for u1_ddr_buf/u1_cpu_wrapper/cpu_i/axi_interconnect_0/s00_couplers/auto_cc. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for u1_ddr_buf/u1_cpu_wrapper/cpu_i/axi_interconnect_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for u1_ddr_buf/u1_cpu_wrapper/cpu_i/system_ila_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for u1_ddr_buf/u1_cpu_wrapper/cpu_i/init_done_sys_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for u1_ddr_buf/u0_axi_dma/\WR_EN.u1_fifo_wr_256_256 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for u1_ddr_buf/u0_axi_dma/u1_fifo_8_sys. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for u1_clk_global. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for u1_clk_vga. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for u2_ila_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for u1_ddr_buf/u0_axi_dma/\RD_EN.u1_fifo_rd_256_32 . (constraint file  auto generated constraint).
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 2084.328 ; gain = 367.051
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:11 ; elapsed = 00:00:14 . Memory (MB): peak = 2084.328 ; gain = 367.051
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   32 Bit       Adders := 3     
+	   2 Input   16 Bit       Adders := 7     
+	   2 Input    8 Bit       Adders := 6     
++---Registers : 
+	              256 Bit    Registers := 1     
+	               32 Bit    Registers := 1     
+	               24 Bit    Registers := 1     
+	               16 Bit    Registers := 7     
+	                8 Bit    Registers := 9     
+	                4 Bit    Registers := 3     
+	                1 Bit    Registers := 22    
++---Muxes : 
+	   2 Input   32 Bit        Muxes := 1     
+	   2 Input   24 Bit        Muxes := 2     
+	   2 Input   16 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 1     
+	   3 Input    8 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 17    
+	   3 Input    1 Bit        Muxes := 2     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 3528 (col length:168)
+BRAMs: 1488 (col length: RAMB18 168 RAMB36 84)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Report: Generating DSP u0_axi_dma/rd_base_addr_reg, operation Mode is: ((A:0x500000)*B2)'.
+DSP Report: register u0_axi_dma/rd_index_r_reg is absorbed into DSP u0_axi_dma/rd_base_addr_reg.
+DSP Report: register u0_axi_dma/rd_base_addr_reg is absorbed into DSP u0_axi_dma/rd_base_addr_reg.
+DSP Report: operator u0_axi_dma/rd_base_addr0 is absorbed into DSP u0_axi_dma/rd_base_addr_reg.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:13 ; elapsed = 00:00:15 . Memory (MB): peak = 2084.328 ; gain = 367.051
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+DSP: Preliminary Mapping	Report (see note below)
++------------+--------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping        | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+--------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|axi_dma     | ((A:0x500000)*B2)' | 23     | 8      | -      | -      | 31     | 0    | 1    | -    | -    | -     | 1    | 0    | 
++------------+--------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:21 ; elapsed = 00:00:29 . Memory (MB): peak = 2593.297 ; gain = 876.020
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:22 ; elapsed = 00:00:29 . Memory (MB): peak = 2603.332 ; gain = 886.055
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:22 ; elapsed = 00:00:30 . Memory (MB): peak = 2605.422 ; gain = 888.145
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u1_vga has unconnected pin sof_state
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:24 ; elapsed = 00:00:31 . Memory (MB): peak = 2612.047 ; gain = 894.770
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:24 ; elapsed = 00:00:31 . Memory (MB): peak = 2612.047 ; gain = 894.770
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:24 ; elapsed = 00:00:31 . Memory (MB): peak = 2612.047 ; gain = 894.770
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:24 ; elapsed = 00:00:31 . Memory (MB): peak = 2612.047 ; gain = 894.770
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:24 ; elapsed = 00:00:31 . Memory (MB): peak = 2612.047 ; gain = 894.770
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:24 ; elapsed = 00:00:31 . Memory (MB): peak = 2612.047 ; gain = 894.770
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+--------------------------+----------+
+|      |BlackBox name             |Instances |
++------+--------------------------+----------+
+|1     |fifo_wr_256_256           |         1|
+|2     |fifo_rd_256_32            |         1|
+|3     |fifo_8_sys                |         1|
+|4     |cpu_auto_cc_0             |         1|
+|5     |cpu_ddr4_0_0              |         1|
+|6     |cpu_init_done_sys_0_1     |         1|
+|7     |cpu_rst_ddr4_0_300M_0     |         1|
+|8     |cpu_system_ila_0_0        |         1|
+|9     |cpu_util_vector_logic_0_1 |         1|
+|10    |cpu_zynq_ultra_ps_e_0_0   |         1|
+|11    |vga                       |         1|
+|12    |clk_global                |         1|
+|13    |clk_vga                   |         1|
+|14    |ila_0                     |         1|
++------+--------------------------+----------+
+
+Report Cell Usage: 
++------+------------------------+------+
+|      |Cell                    |Count |
++------+------------------------+------+
+|1     |clk_global              |     1|
+|2     |clk_vga                 |     1|
+|3     |cpu_auto_cc             |     1|
+|4     |cpu_ddr4_0              |     1|
+|5     |cpu_init_done_sys_0     |     1|
+|6     |cpu_rst_ddr4_0_300M     |     1|
+|7     |cpu_system_ila_0        |     1|
+|8     |cpu_util_vector_logic_0 |     1|
+|9     |cpu_zynq_ultra_ps_e_0   |     1|
+|10    |fifo_8_sys              |     1|
+|11    |fifo_rd_256             |     1|
+|12    |fifo_wr_256             |     1|
+|13    |ila                     |     1|
+|14    |vga                     |     1|
+|15    |CARRY8                  |    12|
+|16    |DSP_ALU                 |     1|
+|17    |DSP_A_B_DATA            |     1|
+|18    |DSP_C_DATA              |     1|
+|19    |DSP_MULTIPLIER          |     1|
+|20    |DSP_M_DATA              |     1|
+|21    |DSP_OUTPUT              |     1|
+|22    |DSP_PREADD              |     1|
+|23    |DSP_PREADD_DATA         |     1|
+|24    |LUT1                    |    15|
+|25    |LUT2                    |    22|
+|26    |LUT3                    |    26|
+|27    |LUT4                    |    38|
+|28    |LUT5                    |    72|
+|29    |LUT6                    |    48|
+|30    |FDCE                    |    77|
+|31    |FDRE                    |   221|
+|32    |FDSE                    |     1|
++------+------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:24 ; elapsed = 00:00:31 . Memory (MB): peak = 2612.047 ; gain = 894.770
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 1 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:15 ; elapsed = 00:00:27 . Memory (MB): peak = 2612.047 ; gain = 777.102
+Synthesis Optimization Complete : Time (s): cpu = 00:00:24 ; elapsed = 00:00:31 . Memory (MB): peak = 2612.047 ; gain = 894.770
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.017 . Memory (MB): peak = 2625.117 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 13 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2656.230 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 1 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 1 instance 
+
+INFO: [Common 17-83] Releasing license: Synthesis
+72 Infos, 45 Warnings, 1 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:29 ; elapsed = 00:00:41 . Memory (MB): peak = 2656.230 ; gain = 1510.250
+INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
+INFO: [Common 17-1381] The checkpoint 'D:/Users/Administrator/Desktop/FILE/DDR4_TEST/prj/project_1.runs/synth_1/top.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file top_utilization_synth.rpt -pb top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Thu Sep 25 13:45:34 2025...

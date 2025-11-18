@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="editor.eventstable.column">
+		<section name="order">
+			<item key="com.xilinx.sdk.performance.core.PsTrace" value="[0, 1, 2]"/>
+			<item key="com.xilinx.sdk.performance.core.ApmTrace" value="[0, 1, 2]"/>
+		</section>
+		<section name="width">
+			<item key="com.xilinx.sdk.performance.core.PsTrace" value="[0, 86, 1635]"/>
+			<item key="com.xilinx.sdk.performance.core.ApmTrace" value="[0, 86, 1712]"/>
+		</section>
+		<section name="resizable">
+			<item key="com.xilinx.sdk.performance.core.PsTrace" value="[false, true, true]"/>
+			<item key="com.xilinx.sdk.performance.core.ApmTrace" value="[false, true, true]"/>
+		</section>
+	</section>
+</section>

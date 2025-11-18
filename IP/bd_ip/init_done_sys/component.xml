@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<spirit:component xmlns:xilinx="http://www.xilinx.com" xmlns:spirit="http://www.spiritconsortium.org/XMLSchema/SPIRIT/1685-2009" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <spirit:vendor>xilinx.com</spirit:vendor>
+  <spirit:library>user</spirit:library>
+  <spirit:name>init_done_sys</spirit:name>
+  <spirit:version>1.0</spirit:version>
+  <spirit:busInterfaces>
+    <spirit:busInterface>
+      <spirit:name>per_clk</spirit:name>
+      <spirit:busType spirit:vendor="xilinx.com" spirit:library="signal" spirit:name="clock" spirit:version="1.0"/>
+      <spirit:abstractionType spirit:vendor="xilinx.com" spirit:library="signal" spirit:name="clock_rtl" spirit:version="1.0"/>
+      <spirit:slave/>
+      <spirit:portMaps>
+        <spirit:portMap>
+          <spirit:logicalPort>
+            <spirit:name>CLK</spirit:name>
+          </spirit:logicalPort>
+          <spirit:physicalPort>
+            <spirit:name>per_clk</spirit:name>
+          </spirit:physicalPort>
+        </spirit:portMap>
+      </spirit:portMaps>
+    </spirit:busInterface>
+    <spirit:busInterface>
+      <spirit:name>post_clk</spirit:name>
+      <spirit:busType spirit:vendor="xilinx.com" spirit:library="signal" spirit:name="clock" spirit:version="1.0"/>
+      <spirit:abstractionType spirit:vendor="xilinx.com" spirit:library="signal" spirit:name="clock_rtl" spirit:version="1.0"/>
+      <spirit:slave/>
+      <spirit:portMaps>
+        <spirit:portMap>
+          <spirit:logicalPort>
+            <spirit:name>CLK</spirit:name>
+          </spirit:logicalPort>
+          <spirit:physicalPort>
+            <spirit:name>post_clk</spirit:name>
+          </spirit:physicalPort>
+        </spirit:portMap>
+      </spirit:portMaps>
+    </spirit:busInterface>
+  </spirit:busInterfaces>
+  <spirit:model>
+    <spirit:views>
+      <spirit:view>
+        <spirit:name>xilinx_anylanguagesynthesis</spirit:name>
+        <spirit:displayName>Synthesis</spirit:displayName>
+        <spirit:envIdentifier>:vivado.xilinx.com:synthesis</spirit:envIdentifier>
+        <spirit:language>Verilog</spirit:language>
+        <spirit:modelName>init_done_sys</spirit:modelName>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_anylanguagesynthesis_xilinx_com_ip_fifo_generator_13_2__ref_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_anylanguagesynthesis_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:parameters>
+          <spirit:parameter>
+            <spirit:name>viewChecksum</spirit:name>
+            <spirit:value>9ebd70c2</spirit:value>
+          </spirit:parameter>
+        </spirit:parameters>
+      </spirit:view>
+      <spirit:view>
+        <spirit:name>xilinx_anylanguagebehavioralsimulation</spirit:name>
+        <spirit:displayName>Simulation</spirit:displayName>
+        <spirit:envIdentifier>:vivado.xilinx.com:simulation</spirit:envIdentifier>
+        <spirit:language>Verilog</spirit:language>
+        <spirit:modelName>init_done_sys</spirit:modelName>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_anylanguagebehavioralsimulation_xilinx_com_ip_fifo_generator_13_2__ref_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_anylanguagebehavioralsimulation_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:parameters>
+          <spirit:parameter>
+            <spirit:name>viewChecksum</spirit:name>
+            <spirit:value>9ebd70c2</spirit:value>
+          </spirit:parameter>
+        </spirit:parameters>
+      </spirit:view>
+      <spirit:view>
+        <spirit:name>xilinx_xpgui</spirit:name>
+        <spirit:displayName>UI Layout</spirit:displayName>
+        <spirit:envIdentifier>:vivado.xilinx.com:xgui.ui</spirit:envIdentifier>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_xpgui_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:parameters>
+          <spirit:parameter>
+            <spirit:name>viewChecksum</spirit:name>
+            <spirit:value>f64a5dae</spirit:value>
+          </spirit:parameter>
+        </spirit:parameters>
+      </spirit:view>
+    </spirit:views>
+    <spirit:ports>
+      <spirit:port>
+        <spirit:name>per_clk</spirit:name>
+        <spirit:wire>
+          <spirit:direction>in</spirit:direction>
+          <spirit:wireTypeDefs>
+            <spirit:wireTypeDef>
+              <spirit:typeName>std_logic</spirit:typeName>
+              <spirit:viewNameRef>xilinx_anylanguagesynthesis</spirit:viewNameRef>
+              <spirit:viewNameRef>xilinx_anylanguagebehavioralsimulation</spirit:viewNameRef>
+            </spirit:wireTypeDef>
+          </spirit:wireTypeDefs>
+        </spirit:wire>
+      </spirit:port>
+      <spirit:port>
+        <spirit:name>per_de</spirit:name>
+        <spirit:wire>
+          <spirit:direction>in</spirit:direction>
+          <spirit:wireTypeDefs>
+            <spirit:wireTypeDef>
+              <spirit:typeName>std_logic</spirit:typeName>
+              <spirit:viewNameRef>xilinx_anylanguagesynthesis</spirit:viewNameRef>
+              <spirit:viewNameRef>xilinx_anylanguagebehavioralsimulation</spirit:viewNameRef>
+            </spirit:wireTypeDef>
+          </spirit:wireTypeDefs>
+        </spirit:wire>
+      </spirit:port>
+      <spirit:port>
+        <spirit:name>post_clk</spirit:name>
+        <spirit:wire>
+          <spirit:direction>in</spirit:direction>
+          <spirit:wireTypeDefs>
+            <spirit:wireTypeDef>
+              <spirit:typeName>std_logic</spirit:typeName>
+              <spirit:viewNameRef>xilinx_anylanguagesynthesis</spirit:viewNameRef>
+              <spirit:viewNameRef>xilinx_anylanguagebehavioralsimulation</spirit:viewNameRef>
+            </spirit:wireTypeDef>
+          </spirit:wireTypeDefs>
+        </spirit:wire>
+      </spirit:port>
+      <spirit:port>
+        <spirit:name>post_de</spirit:name>
+        <spirit:wire>
+          <spirit:direction>out</spirit:direction>
+          <spirit:wireTypeDefs>
+            <spirit:wireTypeDef>
+              <spirit:typeName>reg</spirit:typeName>
+              <spirit:viewNameRef>xilinx_anylanguagesynthesis</spirit:viewNameRef>
+              <spirit:viewNameRef>xilinx_anylanguagebehavioralsimulation</spirit:viewNameRef>
+            </spirit:wireTypeDef>
+          </spirit:wireTypeDefs>
+        </spirit:wire>
+      </spirit:port>
+    </spirit:ports>
+  </spirit:model>
+  <spirit:fileSets>
+    <spirit:fileSet>
+      <spirit:name>xilinx_anylanguagesynthesis_view_fileset</spirit:name>
+      <spirit:file>
+        <spirit:name>src/fifo_18_1/fifo_18.xci</spirit:name>
+        <spirit:userFileType>xci</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>init_done_sys.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>CHECKSUM_5a35ada3</spirit:userFileType>
+      </spirit:file>
+    </spirit:fileSet>
+    <spirit:fileSet>
+      <spirit:name>xilinx_anylanguagesynthesis_xilinx_com_ip_fifo_generator_13_2__ref_view_fileset</spirit:name>
+      <spirit:vendorExtensions>
+        <xilinx:subCoreRef>
+          <xilinx:componentRef xsi:type="xilinx:componentRefType" xilinx:vendor="xilinx.com" xilinx:library="ip" xilinx:name="fifo_generator" xilinx:version="13.2">
+            <xilinx:mode xilinx:name="create_mode"/>
+          </xilinx:componentRef>
+        </xilinx:subCoreRef>
+      </spirit:vendorExtensions>
+    </spirit:fileSet>
+    <spirit:fileSet>
+      <spirit:name>xilinx_anylanguagebehavioralsimulation_view_fileset</spirit:name>
+      <spirit:file>
+        <spirit:name>src/fifo_18_1/fifo_18.xci</spirit:name>
+        <spirit:userFileType>xci</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>init_done_sys.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+    </spirit:fileSet>
+    <spirit:fileSet>
+      <spirit:name>xilinx_anylanguagebehavioralsimulation_xilinx_com_ip_fifo_generator_13_2__ref_view_fileset</spirit:name>
+      <spirit:vendorExtensions>
+        <xilinx:subCoreRef>
+          <xilinx:componentRef xilinx:vendor="xilinx.com" xilinx:library="ip" xilinx:name="fifo_generator" xilinx:version="13.2">
+            <xilinx:mode xilinx:name="create_mode"/>
+          </xilinx:componentRef>
+        </xilinx:subCoreRef>
+      </spirit:vendorExtensions>
+    </spirit:fileSet>
+    <spirit:fileSet>
+      <spirit:name>xilinx_xpgui_view_fileset</spirit:name>
+      <spirit:file>
+        <spirit:name>xgui/init_done_sys_v1_0.tcl</spirit:name>
+        <spirit:fileType>tclSource</spirit:fileType>
+        <spirit:userFileType>CHECKSUM_f64a5dae</spirit:userFileType>
+        <spirit:userFileType>XGUI_VERSION_2</spirit:userFileType>
+      </spirit:file>
+    </spirit:fileSet>
+  </spirit:fileSets>
+  <spirit:description>init_done_sys_v1_0</spirit:description>
+  <spirit:parameters>
+    <spirit:parameter>
+      <spirit:name>Component_Name</spirit:name>
+      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.Component_Name" spirit:order="1">init_done_sys_v1_0</spirit:value>
+    </spirit:parameter>
+  </spirit:parameters>
+  <spirit:vendorExtensions>
+    <xilinx:coreExtensions>
+      <xilinx:supportedFamilies>
+        <xilinx:family xilinx:lifeCycle="Production">kintex7</xilinx:family>
+        <xilinx:family xilinx:lifeCycle="Production">kintex7l</xilinx:family>
+        <xilinx:family xilinx:lifeCycle="Production">qkintex7</xilinx:family>
+        <xilinx:family xilinx:lifeCycle="Production">qkintex7l</xilinx:family>
+        <xilinx:family xilinx:lifeCycle="Production">artix7</xilinx:family>
+        <xilinx:family xilinx:lifeCycle="Production">artix7l</xilinx:family>
+        <xilinx:family xilinx:lifeCycle="Production">aartix7</xilinx:family>
+        <xilinx:family xilinx:lifeCycle="Production">qartix7</xilinx:family>
+        <xilinx:family xilinx:lifeCycle="Production">zynq</xilinx:family>
+        <xilinx:family xilinx:lifeCycle="Production">qzynq</xilinx:family>
+        <xilinx:family xilinx:lifeCycle="Production">azynq</xilinx:family>
+      </xilinx:supportedFamilies>
+      <xilinx:taxonomies>
+        <xilinx:taxonomy>/UserIP</xilinx:taxonomy>
+      </xilinx:taxonomies>
+      <xilinx:displayName>init_done_sys_v1_0</xilinx:displayName>
+      <xilinx:definitionSource>package_project</xilinx:definitionSource>
+      <xilinx:coreRevision>11</xilinx:coreRevision>
+      <xilinx:coreCreationDateTime>2025-07-06T11:13:53Z</xilinx:coreCreationDateTime>
+      <xilinx:tags>
+        <xilinx:tag xilinx:name="nopcore"/>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@57b7f323_ARCHIVE_LOCATION">e:/vivado_code/image/image_success/1_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@2ef5b799_ARCHIVE_LOCATION">e:/vivado_code/image/image_success/1_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@50e7ee69_ARCHIVE_LOCATION">e:/vivado_code/image/image_success/1_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@dad9095_ARCHIVE_LOCATION">e:/vivado_code/image/image_success/1_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@67f62fda_ARCHIVE_LOCATION">e:/vivado_code/image/image_success/1_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@2222dd48_ARCHIVE_LOCATION">e:/vivado_code/image/image_success/1_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@5d899224_ARCHIVE_LOCATION">e:/vivado_code/image/image_success/1_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@5679ed8_ARCHIVE_LOCATION">e:/vivado_code/image/image_success/1_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@2e45a3b9_ARCHIVE_LOCATION">e:/vivado_code/image/image_success/1_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@241a9a4_ARCHIVE_LOCATION">e:/vivado_code/image/image_success/1_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@40d8eba8_ARCHIVE_LOCATION">e:/vivado_code/image/image_success/1_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@28f0c4de_ARCHIVE_LOCATION">e:/vivado_code/image/image_success/1_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@1edc59b_ARCHIVE_LOCATION">f:/vivado_code/image/image_success/2_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@18f92ec4_ARCHIVE_LOCATION">f:/vivado_code/image/image_success/2_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@4ac0dba7_ARCHIVE_LOCATION">f:/vivado_code/image/image_success/2_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@4b1452a8_ARCHIVE_LOCATION">f:/vivado_code/image/image_success/2_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@1457dde9_ARCHIVE_LOCATION">f:/vivado_code/image/image_success/2_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@4664fd00_ARCHIVE_LOCATION">f:/vivado_code/image/image_success/2_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@52d9fdd0_ARCHIVE_LOCATION">f:/vivado_code/image/image_success/2_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@352183d5_ARCHIVE_LOCATION">f:/vivado_code/image/image_success/2_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@d9083e_ARCHIVE_LOCATION">f:/vivado_code/image/image_success/2_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@74ab3014_ARCHIVE_LOCATION">f:/vivado_code/image/image_success/2_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@82b4ad0_ARCHIVE_LOCATION">f:/vivado_code/image/image_success/2_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@401f17b6_ARCHIVE_LOCATION">f:/vivado_code/image/image_success/2_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@7d884280_ARCHIVE_LOCATION">f:/vivado_code/image/image_success/2_mt9v034_axi_hdmi/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="xilinx.com:user:init_done_sys:1.0_ARCHIVE_LOCATION">e:/vivado_code/xa_img/img_in/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@7df4f6da_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@4c0434b_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@ccd8f58_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@3cd0078a_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@75918ead_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@5c7b9a5e_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@19b584b_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@6f244578_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@4c3a68ee_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@7bde2c82_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@28242ba9_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@23ffe45a_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@42cb184d_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@292432b3_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@127c1e2b_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@179c7e49_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@17ca3034_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@6cd7d981_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@3d301ab7_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@1cdf57ee_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@3b587bbe_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@eee8ef7_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@5e22d750_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@3c9ed84_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@54550f87_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@18f53f81_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@7b5e670e_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@44c9c627_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@2b03fc70_ARCHIVE_LOCATION">f:/lesson/course_one/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@7cbd9893_ARCHIVE_LOCATION">d:/Users/Administrator/Desktop/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@c1fbbe2_ARCHIVE_LOCATION">d:/Users/Administrator/Desktop/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@3f3133a8_ARCHIVE_LOCATION">d:/Users/Administrator/Desktop/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@449f9b3a_ARCHIVE_LOCATION">d:/Users/Administrator/Desktop/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@45565df_ARCHIVE_LOCATION">d:/Users/Administrator/Desktop/lesson13/ip/bd_ip/init_done_sys</xilinx:tag>
+      </xilinx:tags>
+    </xilinx:coreExtensions>
+    <xilinx:packagingInfo>
+      <xilinx:xilinxVersion>2019.1</xilinx:xilinxVersion>
+      <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="4ebd729c"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="aa96d354"/>
+      <xilinx:checksum xilinx:scope="ports" xilinx:value="120e4908"/>
+      <xilinx:checksum xilinx:scope="parameters" xilinx:value="153d1fb4"/>
+    </xilinx:packagingInfo>
+  </spirit:vendorExtensions>
+</spirit:component>

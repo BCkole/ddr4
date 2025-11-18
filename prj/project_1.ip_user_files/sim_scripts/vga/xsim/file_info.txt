@@ -1,0 +1,2 @@
+vga.vhd,vhdl,xil_defaultlib,../../../../../IP/vga/sim/vga.vhd,incdir="../../../../../IP/clk_vga"
+glbl.v,Verilog,xil_defaultlib,glbl.v
